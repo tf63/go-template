@@ -36,7 +36,7 @@
 
 - 最優先: `rg --heading -n`, `head`, `tail`
 - 最終手段: `Read` ツール
-- 禁止: `grep` コマンド
+- 禁止: `grep`
 
 - シンボル検索で調査対象のファイルを特定したあと、ファイルを読むようにしなさい
 - できる限りファイル全体を読まないようにしなさい
@@ -44,17 +44,17 @@
 ### ファイルの新規作成
 
 - 最優先: `Write` ツール
-- 禁止: Bashコマンド、Shellのリダイレクト
+- 禁止: `Bash` ツール
 
 ### ファイルの編集･修正
 
 - 最優先: `Edit` ツール
-- 禁止: `Write` ツール, Bashコマンド
+- 禁止: `Write` ツール, `Bash` ツール
 
 ### ファイルの削除
 
-- 最優先: `trash` コマンド
-- 禁止: `rm` コマンド
+- 最優先: `.trash/` への `mv -n`
+- 禁止: `rm` コマンド, `trash` コマンド
 
 ### ユーザーへの質問
 
@@ -66,9 +66,12 @@
 ## Allowed Commands
 
 - `Bash` コマンドは以下のものだけ許可されています
+- `git` コマンドは `-C` をつけると失敗します
 
 ```bash
 # Read-only Operations
+cat
+echo
 ls
 tree
 find
@@ -84,9 +87,8 @@ wc -l
 # File & Directory Modifications
 touch
 mkdir
-mv
+mv -n
 cp -n
-trash
 
 # Git Operations
 git add
@@ -108,15 +110,4 @@ go doc
 go list
 go test
 go build
-```
-
-## Denied Commands
-
-- 禁止されているコマンドのうち、あなたがよく使おうとするコマンドです。これらのコマンドの実行は禁止されています
-
-```bash
-cd
-cat
-bash
-echo
 ```
