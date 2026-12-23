@@ -8,9 +8,9 @@ backend = "core:go"
 specifiers = ["1.27.5"]
 
 [[tools."go:github.com/tf63/vetol/cmd/vetol"]]
-version = "0.1.0"
+version = "0.2.0"
 backend = "go:github.com/tf63/vetol/cmd/vetol"
-specifiers = ["v0.1.0"]
+specifiers = ["v0.2.0"]
 
 [[tools."npm:commitlint"]]
 version = "19.8.1"
