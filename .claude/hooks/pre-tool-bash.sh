@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+# @NOTE: Deny commands that touch blocked paths or violate the vetol policy
+
 INPUT=$(cat)
 COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
 
@@ -16,7 +18,7 @@ for denied_file in "${DENIED_FILES[@]}"; do
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
-        permissionDecisionReason: ("禁止されたファイルへのアクセスを検出しました: " + $pattern + " Command: " + $cmd)
+        permissionDecisionReason: ("アクセスが禁止されたパスです: " + $pattern + "。実行しようとしたコマンド: " + $cmd)
       }
     }'
     exit 2
@@ -30,7 +32,7 @@ if [ ! -f "$CONFIG_FILE" ]; then
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
       permissionDecision: "deny",
-      permissionDecisionReason: ("vetol config not found: " + $cfg)
+      permissionDecisionReason: ("vetol がセットアップされていません。ユーザーに確認してください: " + $cfg)
     }
   }'
   exit 2
@@ -44,7 +46,7 @@ jq -n --arg cmd "$COMMAND" '{
   hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "deny",
-    permissionDecisionReason: ("このコマンドはプロジェクトポリシーで禁止されています。実行できないことをユーザーに通知してください。 Command: " + $cmd)
+    permissionDecisionReason: ("プロジェクトポリシーで禁止されたコマンドです: " + $cmd + "。実行できないことをユーザーに通知してください。")
   }
 }'
 

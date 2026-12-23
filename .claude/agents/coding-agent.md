@@ -2,27 +2,7 @@
 name: "coding-agent"
 description: "アプリケーションの実装を担当します"
 model: "sonnet"
-disallowedTools: [
-    LSP
-    ScheduleWakeup
-    CronCreate
-    CronDelete
-    CronList
-    EnterWorktree
-    ExitWorktree
-    TeamCreate
-    WebSearch,
-  ]
-hooks:
-  PreToolUse:
-    - matcher: "Bash"
-      hooks:
-        - type: command
-          command: ".claude/hooks/pre-tool-bash.sh"
-    - matcher: "Read"
-      hooks:
-        - type: command
-          command: ".claude/hooks/pre-tool-read.sh"
+disallowedTools: [WebFetch, WebSearch]
 background: false
 effort: medium
 color: purple

@@ -40,6 +40,7 @@
       "Bash(gh pr view:*)",
       "Bash(gh pr diff:*)",
       "Bash(gh pr list:*)",
+      "WebSearch",
       "WebFetch(domain:zenn.dev)",
       "WebFetch(domain:qiita.com)",
       "WebFetch(domain:stackoverflow.com)"
@@ -61,7 +62,36 @@
       "Agent(Explore)",
       "Agent(claude)",
       "Agent(statusline-setup)",
-      "Agent(general-purpose)"
+      "Agent(general-purpose)",
+      "LSP",
+      "EnterWorktree",
+      "ExitPlanMode"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-tool-bash.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-tool-sandbox.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-tool-read.sh"
+          }
+        ]
+      }
     ]
   },
   "sandbox": {
