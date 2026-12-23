@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
-    "BASH_MAX_OUTPUT_LENGTH": "10000"
+    "BASH_MAX_OUTPUT_LENGTH": "10"
   },
   "permissions": {
     "allow": [
@@ -21,7 +21,7 @@
       "Bash(head:*)",
       "Bash(tail:*)",
       "Bash(pwd:*)",
-      "Bash(wc -l:*)",
+      "Bash(wc:*)",
       "Bash(sort:*)",
       "Bash(true:*)",
       "Bash(false:*)",
@@ -49,13 +49,14 @@
       "Bash(gh pr create:*)",
       "Bash(gh pr review:*)",
       "Bash(gh pr comment:*)",
-      "Bash(gh pr edit:*)",
-      "Bash(gh api:*)"
+      "Bash(gh pr edit:*)"
     ],
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./.git)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.key)",
+      "Read(**/*.pem)",
+      "Read(**/.git)",
       "Agent(Plan)",
       "Agent(Explore)",
       "Agent(claude)",
@@ -68,8 +69,8 @@
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
       "mkdir *",
-      "cp -n *",
-      "mv -n *",
+      "cp *",
+      "mv *",
       "golangci-lint *",
       "go test *",
       "go build *",
@@ -81,7 +82,7 @@
       "git diff *",
       "git show *",
       "git log *",
-      "git branch -a",
+      "git branch *",
       "git push *",
       "gh pr view *",
       "gh pr diff *",
@@ -91,7 +92,7 @@
     "filesystem": {
       "denyWrite": ["~/"],
       "denyRead": ["~/"],
-      "allowRead": ["./"]
+      "allowRead": ["./", "~/.claude/projects"]
     }
   },
   "plansDirectory": ".claude/plans",

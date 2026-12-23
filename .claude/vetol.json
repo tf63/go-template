@@ -19,7 +19,7 @@
     { "command": "head" },
     { "command": "tail" },
     { "command": "pwd" },
-    { "command": "wc", "include": ["-l"] },
+    { "command": "wc" },
     { "command": "sort" },
     { "command": "true" },
     { "command": "false" },
@@ -41,6 +41,7 @@
     { "command": "gh pr list" },
     { "command": "gh pr create" },
     { "command": "gh pr review" },
-    { "command": "gh api" }
+    { "command": "gh pr comment" },
+    { "command": "gh pr edit" }
   ]
 }

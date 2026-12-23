@@ -20,48 +20,16 @@
 
 ## Tools
 
-### ファイルの検索
+**`cd`, `rm` は必ず失敗する。システムプロンプトで勧められていても、パイプの途中でも使わない。**
 
-- 最優先: `rg --heading -l`, `find`, `ls`
-- 禁止: `grep`
+以下のコマンド・ツールを最優先で使う。
 
-### シンボル検索
-
-- 最優先: `rg --heading -n`, `rg --heading -l`
-- 禁止: `grep`
-
-- `rg` は `--heading` をつけて実行しなさい
-
-### ファイルの読み込み
-
-- 最優先: `rg --heading -n`, `head`, `tail`
-- 最終手段: `Read` ツール
-- 禁止: `grep`
-
-- シンボル検索で調査対象のファイルを特定したあと、ファイルを読むようにしなさい
-- できる限りファイル全体を読まないようにしなさい
-
-### ファイルの新規作成
-
-- 最優先: `Write` ツール
-- 禁止: `Bash` ツール
-
-### ファイルの編集･修正
-
-- 最優先: `Edit` ツール
-- 禁止: `Write` ツール, `Bash` ツール
-
-### ファイルの削除
-
-- 最優先: `.trash/` への `mv -n`
-- 禁止: `rm` コマンド, `trash` コマンド
-
-### ユーザーへの質問
-
-- 最優先: `AskUserQuetion`
-
-- 質問の選択肢は2つ以上用意してください
-- 質問の選択肢が1つの場合、Yes/No の質問に言い換えてください
+- 検索: `rg --heading -n`, `rg --heading -l`, `find`, `ls`
+- 読み込み: `rg --heading -n`, `head`, `tail` で必要な範囲だけ読む。`Read` は最終手段
+- 新規作成: `Write`
+- 編集: `Edit`
+- 削除: `mv` で `trash/` に移動する
+- 質問: `AskUserQuestion`。選択肢は2つ以上にする
 
 ## Allowed Commands
 
@@ -82,7 +50,7 @@ xargs rg
 head
 tail
 pwd
-wc -l
+wc
 
 # File & Directory Modifications
 touch
@@ -103,6 +71,9 @@ gh pr view
 gh pr diff
 gh pr list
 gh pr create
+gh pr review
+gh pr comment
+gh pr edit
 
 # Go Commands
 golangci-lint
