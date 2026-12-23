@@ -3,7 +3,7 @@ name: "coding-agent"
 description: "アプリケーションの実装を担当します"
 model: "sonnet"
 disallowedTools: [WebFetch, WebSearch]
-background: false
+background: true
 effort: medium
 color: purple
 ---
