@@ -99,7 +99,10 @@
       "gh pr view *",
       "gh pr diff *",
       "gh pr list *",
-      "gh pr create *"
+      "gh pr create *",
+      "gh pr review *",
+      "gh pr comment",
+      "gh pr edit"
     ],
     "filesystem": {
       "denyWrite": ["~/"],
