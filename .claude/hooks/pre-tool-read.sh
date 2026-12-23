@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-# @NOTE: Deny reads of blocked paths, allow_large, and ranges over 5000 characters
+# @NOTE: Deny reads of blocked paths and allow_large
 
 INPUT="$(cat)"
 FILE_PATH=$(jq -r '.tool_input.file_path' <<<"$INPUT")
@@ -51,15 +51,3 @@ node_modules/* | */node_modules/* | \
   deny "読み込みが禁止されたパスです: $FILE_PATH"
   ;;
 esac
-
-if [[ -f "$FILE_PATH" ]]; then
-  OFFSET=$(jq -r '[.tool_input.offset // 1, 1] | max' <<<"$INPUT")
-  LIMIT=$(jq -r '.tool_input.limit // 0' <<<"$INPUT")
-  CHARS=$(awk -v start="$OFFSET" -v limit="$LIMIT" \
-    'NR >= start && (limit == 0 || NR < start + limit)' "$FILE_PATH" |
-    LC_ALL=en_US.UTF-8 wc -m)
-
-  if ((CHARS > 5000)); then
-    deny "ファイルが大きすぎるため読み込めません: $FILE_PATH ($((CHARS))文字)。${INSTRUCTION}"
-  fi
-fi
