@@ -1,44 +1,30 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
+trap 'exit 2' ERR
 
-# @NOTE: Deny commands that touch blocked paths or violate the vetol policy
+allow() {
+  exit 0
+}
+
+deny() {
+  echo "$1" >&2
+  exit 2
+}
 
 INPUT=$(cat)
-COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
+COMMAND=$(jq -r '.tool_input.command // empty' <<<"$INPUT")
 
-DENIED_FILES=(
-  ".env"
-  "node_modules"
-)
+CONFIG_FILE="${VETOL_CONFIG_PATH:-}"
 
-for denied_file in "${DENIED_FILES[@]}"; do
-  if echo "$COMMAND" | grep -Fq -- "$denied_file"; then
-    echo "アクセスが禁止されたパスです: ${denied_file}。実行しようとしたコマンド: ${COMMAND}" >&2
-    exit 2
-  fi
-done
-
-CONFIG_FILE=".claude/vetol.json"
-
-if [ ! -f "$CONFIG_FILE" ]; then
-  jq -n --arg cfg "$CONFIG_FILE" '{
-    hookSpecificOutput: {
-      hookEventName: "PreToolUse",
-      permissionDecision: "deny",
-      permissionDecisionReason: ("vetol がセットアップされていません。ユーザーに確認してください: " + $cfg)
-    }
-  }'
-  exit 2
+if ! test -f "$CONFIG_FILE"; then
+  deny "vetol がセットアップされていません。ユーザーに確認してください: ${CONFIG_FILE}"
 fi
 
-if DETAIL=$(vetol --config "$CONFIG_FILE" "$COMMAND" 2>&1 >/dev/null); then
-  exit 0
-fi
-
-REASON="コマンドを実行できません: ${COMMAND}
+if ! DETAIL=$(vetol --config "$CONFIG_FILE" "$COMMAND" 2>&1 >/dev/null); then
+  deny "コマンドを実行できません: ${COMMAND}
 ${DETAIL}
 実行できないことをユーザーに通知してください。"
+fi
 
-echo "$REASON" >&2
-exit 2
+allow
