@@ -118,6 +118,7 @@
     "hook-read-plugin@tf63": true,
     "hook-vetol-plugin@tf63": true,
     "hook-bash-plugin@tf63": true,
-    "rule-base-plugin@tf63": true
+    "rule-base-plugin@tf63": true,
+    "rule-go-plugin@tf63": true
   }
 }
