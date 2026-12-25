@@ -29,6 +29,8 @@
     { "command": "git diff" },
     { "command": "git log" },
     { "command": "git show" },
+    { "command": "git ls-files" },
+    { "command": "git rev-parse" },
     { "command": "git branch", "include": ["-a"], "exclude": ["-d", "-D", "-m", "-M", "-f"] },
     {
       "command": "git push",

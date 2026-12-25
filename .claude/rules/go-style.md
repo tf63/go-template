@@ -164,7 +164,7 @@ if err := g.Wait(); err != nil {
 
 ## slog
 
-- logよりもslogを使用しなさい
+- logよりもslogを優先しなさい
 
 ```go
 // NG
