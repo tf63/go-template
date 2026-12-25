@@ -45,11 +45,7 @@
       "Bash(git branch *)",
       "Bash(gh pr view *)",
       "Bash(gh pr diff *)",
-      "Bash(gh pr list *)",
-      "WebSearch",
-      "WebFetch(domain:zenn.dev)",
-      "WebFetch(domain:qiita.com)",
-      "WebFetch(domain:stackoverflow.com)"
+      "Bash(gh pr list *)"
     ],
     "ask": [
       "Bash(git push *)",
@@ -107,11 +103,6 @@
       "allowRead": ["./", "~/.claude/projects"]
     }
   },
-  "extraKnownMarketplaces": {
-    "tf63": {
-      "source": { "source": "github", "repo": "tf63/claude-marketplace" }
-    }
-  },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
     "base-plugin@tf63": true,
@@ -120,5 +111,10 @@
     "hook-bash-plugin@tf63": true,
     "rule-base-plugin@tf63": true,
     "rule-go-plugin@tf63": true
+  },
+  "extraKnownMarketplaces": {
+    "tf63": {
+      "source": { "source": "github", "repo": "tf63/claude-marketplace" }
+    }
   }
 }
