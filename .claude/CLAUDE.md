@@ -13,7 +13,7 @@
 
 ```
 golangci-lint
-go doc, list, test, build
+go doc, list, test, build, go tool cover
 ```
 
 ## Code Check

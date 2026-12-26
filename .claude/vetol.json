@@ -57,6 +57,7 @@
     { "command": "go doc" },
     { "command": "go list" },
     { "command": "go test" },
-    { "command": "go build" }
+    { "command": "go build" },
+    { "command": "go tool cover" }
   ]
 }

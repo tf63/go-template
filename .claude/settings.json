@@ -31,11 +31,6 @@
       "Bash(sort *)",
       "Bash(true *)",
       "Bash(false *)",
-      "Bash(golangci-lint *)",
-      "Bash(go doc *)",
-      "Bash(go list *)",
-      "Bash(go test *)",
-      "Bash(go build *)",
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(git status *)",
@@ -45,7 +40,14 @@
       "Bash(git branch *)",
       "Bash(gh pr view *)",
       "Bash(gh pr diff *)",
-      "Bash(gh pr list *)"
+      "Bash(gh pr list *)",
+
+      "Bash(golangci-lint *)",
+      "Bash(go doc *)",
+      "Bash(go list *)",
+      "Bash(go test *)",
+      "Bash(go build *)",
+      "Bash(go tool cover *)"
     ],
     "ask": [
       "Bash(git push *)",
@@ -76,11 +78,6 @@
       "mkdir *",
       "cp *",
       "mv *",
-      "golangci-lint *",
-      "go test *",
-      "go build *",
-      "go list *",
-      "go doc *",
       "git add *",
       "git commit *",
       "git status *",
@@ -95,7 +92,14 @@
       "gh pr create *",
       "gh pr review *",
       "gh pr comment *",
-      "gh pr edit *"
+      "gh pr edit *",
+
+      "golangci-lint *",
+      "go test *",
+      "go build *",
+      "go list *",
+      "go doc *",
+      "go tool cover *"
     ],
     "filesystem": {
       "denyWrite": ["~/"],
